@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.venv/
+vendor/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*

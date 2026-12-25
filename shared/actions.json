@@ -1,0 +1,577 @@
+{
+  "limits": {
+    "label": 40,
+    "short": 80,
+    "description": 140
+  },
+  "always_in_more_fields": [
+    "reference",
+    "flow",
+    "max_credits",
+    "expires_in"
+  ],
+  "actions": [
+    {
+      "group": "File",
+      "tool": "convert",
+      "label": "Convert a File",
+      "short": "Turn a file into another format",
+      "description": "Turns a document, picture, sound, video, e-book or data file into another format.",
+      "fields_first": [
+        "file",
+        "to"
+      ],
+      "fields_more": [
+        "quality",
+        "width",
+        "height",
+        "pages",
+        "dpi",
+        "ocr",
+        "language",
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "to"
+      ],
+      "needs_one_of": [
+        "file",
+        "files"
+      ],
+      "several_results": true,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "invoice.docx",
+          "to": "pdf"
+        },
+        "expect": "one PDF"
+      }
+    },
+    {
+      "group": "File",
+      "tool": "file-info",
+      "label": "Get File Details",
+      "short": "Read a file's format, pages, length and size",
+      "description": "Reads what a file is: format, number of pages, length, width and height, and how it is packed.",
+      "fields_first": [
+        "file"
+      ],
+      "fields_more": [],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": true,
+      "returns_files": false,
+      "test": {
+        "input": {
+          "file": "film.mp4"
+        },
+        "expect": "facts, no file"
+      }
+    },
+    {
+      "group": "File",
+      "tool": "make-thumbnail",
+      "label": "Make a Preview Picture",
+      "short": "Make a small picture of a file's first page or frame",
+      "description": "Makes a small picture of the first page of a PDF or Office file, of a picture, or of a video.",
+      "fields_first": [
+        "file",
+        "width"
+      ],
+      "fields_more": [
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "slides.pptx",
+          "width": 400
+        },
+        "expect": "one picture, 400 wide"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "compress-pdf",
+      "label": "Compress a PDF",
+      "short": "Make a PDF smaller",
+      "description": "Makes a PDF smaller, by a level or down to a size you give.",
+      "fields_first": [
+        "file",
+        "level"
+      ],
+      "fields_more": [
+        "max_bytes",
+        "profile",
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "12-pages.pdf",
+          "level": 3
+        },
+        "expect": "a smaller PDF"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "merge-pdf",
+      "label": "Merge PDFs",
+      "short": "Join several PDFs into one",
+      "description": "Joins 2 to 50 PDFs into one, in the order you list them.",
+      "fields_first": [
+        "files"
+      ],
+      "fields_more": [
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "files"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "files": [
+            "offer.pdf",
+            "terms.pdf"
+          ]
+        },
+        "expect": "one PDF with all pages"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "split-pdf",
+      "label": "Split a PDF",
+      "short": "Cut a PDF into several",
+      "description": "Cuts a PDF into several: by page ranges, or a new PDF every few pages.",
+      "fields_first": [
+        "file",
+        "ranges",
+        "every"
+      ],
+      "fields_more": [
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": true,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "12-pages.pdf",
+          "every": 4
+        },
+        "expect": "three PDFs and a ZIP"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "ocr-pdf",
+      "label": "Make a Scan Searchable",
+      "short": "Read the text of a scan and put it behind the picture",
+      "description": "Reads the text on scanned pages and puts it behind the picture, so the PDF can be searched and copied.",
+      "fields_first": [
+        "file",
+        "language"
+      ],
+      "fields_more": [
+        "deskew",
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": true,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "scan.pdf"
+        },
+        "expect": "a searchable PDF and its text"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "protect-pdf",
+      "label": "Lock a PDF",
+      "short": "Add a password to a PDF, or limit what people may do",
+      "description": "Adds a password to a PDF, or limits printing, copying and editing.",
+      "fields_first": [
+        "file",
+        "open_password"
+      ],
+      "fields_more": [
+        "edit_password",
+        "allow",
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [
+        "open_password",
+        "edit_password"
+      ],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "offer.pdf",
+          "open_password": "sample"
+        },
+        "expect": "a PDF that asks for the password"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "unlock-pdf",
+      "label": "Unlock a PDF",
+      "short": "Remove a password you know from a PDF",
+      "description": "Removes a password you know from a PDF, or the block on printing and copying.",
+      "fields_first": [
+        "file",
+        "password"
+      ],
+      "fields_more": [
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "locked.pdf",
+          "password": "secret"
+        },
+        "expect": "a PDF that opens freely"
+      }
+    },
+    {
+      "group": "PDF",
+      "tool": "extract-pdf-images",
+      "label": "Get the Pictures out of a PDF",
+      "short": "Save every picture inside a PDF as its own file",
+      "description": "Saves every picture inside a PDF as its own file.",
+      "fields_first": [
+        "file",
+        "to"
+      ],
+      "fields_more": [
+        "password",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": true,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "offer.pdf",
+          "to": "png"
+        },
+        "expect": "several pictures and a ZIP"
+      }
+    },
+    {
+      "group": "Picture",
+      "tool": "compress-image",
+      "label": "Compress an Image",
+      "short": "Make a picture smaller, or resize it",
+      "description": "Makes a picture smaller in bytes, or resizes it. JPG, PNG, WebP, GIF, AVIF and HEIC keep their format.",
+      "fields_first": [
+        "file",
+        "quality"
+      ],
+      "fields_more": [
+        "max_bytes",
+        "width",
+        "height",
+        "fit",
+        "strip_metadata",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "photo.jpg",
+          "quality": 80
+        },
+        "expect": "a smaller JPG"
+      }
+    },
+    {
+      "group": "Picture",
+      "tool": "remove-background",
+      "label": "Remove a Background",
+      "short": "Cut the subject out of a photo",
+      "description": "Cuts the subject out of a photo and leaves the rest transparent.",
+      "fields_first": [
+        "file"
+      ],
+      "fields_more": [
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "photo.jpg"
+        },
+        "expect": "a PNG with a transparent background"
+      }
+    },
+    {
+      "group": "Picture",
+      "tool": "upscale-image",
+      "label": "Upscale an Image",
+      "short": "Make a picture 2 or 4 times bigger and sharper",
+      "description": "Makes a picture 2 or 4 times bigger and sharper.",
+      "fields_first": [
+        "file",
+        "scale"
+      ],
+      "fields_more": [
+        "kind",
+        "restore_faces",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "photo-2.jpg",
+          "scale": 2
+        },
+        "expect": "a picture twice as wide"
+      }
+    },
+    {
+      "group": "Picture",
+      "tool": "add-watermark",
+      "label": "Add a Watermark",
+      "short": "Write text across a PDF, picture or video",
+      "description": "Writes your text across a PDF, a picture or a video.",
+      "fields_first": [
+        "file",
+        "text"
+      ],
+      "fields_more": [
+        "opacity",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [
+        "text"
+      ],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "photo.jpg",
+          "text": "Sample"
+        },
+        "expect": "the same picture with the word on it"
+      }
+    },
+    {
+      "group": "Picture",
+      "tool": "remove-metadata",
+      "label": "Remove Hidden Details",
+      "short": "Remove camera, place and author details from a picture",
+      "description": "Removes camera, place and author details from a picture and says what it took out.",
+      "fields_first": [
+        "file"
+      ],
+      "fields_more": [
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": true,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "photo.jpg"
+        },
+        "expect": "a clean JPG and the list of what went"
+      }
+    },
+    {
+      "group": "Video and Sound",
+      "tool": "compress-video",
+      "label": "Compress a Video",
+      "short": "Make a video smaller",
+      "description": "Makes a video smaller, by quality or down to a size you give.",
+      "fields_first": [
+        "file",
+        "quality"
+      ],
+      "fields_more": [
+        "max_bytes",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "film.mp4",
+          "quality": 50
+        },
+        "expect": "a smaller MP4"
+      }
+    },
+    {
+      "group": "Video and Sound",
+      "tool": "clean-audio",
+      "label": "Clean Up a Recording",
+      "short": "Remove noise and silence, even out loudness",
+      "description": "Removes background noise and long pauses from a recording and evens out how loud it is.",
+      "fields_first": [
+        "file",
+        "remove_noise",
+        "remove_silence"
+      ],
+      "fields_more": [
+        "loudness_lufs",
+        "silence_seconds",
+        "to",
+        "file_name"
+      ],
+      "required": [
+        "file"
+      ],
+      "needs_one_of": [
+        "remove_noise",
+        "remove_silence",
+        "loudness_lufs"
+      ],
+      "several_results": false,
+      "returns_data": false,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "file": "speech.mp3",
+          "remove_noise": true
+        },
+        "expect": "a clean MP3"
+      }
+    },
+    {
+      "group": "Website",
+      "tool": "capture-webpage",
+      "label": "Save a Web Page",
+      "short": "Save a web page as a PDF or a picture",
+      "description": "Saves a public web page as a PDF or as a picture.",
+      "fields_first": [
+        "url",
+        "to"
+      ],
+      "fields_more": [
+        "full_page",
+        "wait_seconds",
+        "page_size",
+        "landscape",
+        "file_name"
+      ],
+      "required": [
+        "url"
+      ],
+      "needs_one_of": [],
+      "several_results": false,
+      "returns_data": true,
+      "returns_files": true,
+      "test": {
+        "input": {
+          "url": "https://novitora.com/",
+          "to": "pdf"
+        },
+        "expect": "one PDF"
+      }
+    }
+  ],
+  "generic": [
+    {
+      "key": "run-any-tool",
+      "label": "Run Any Tool",
+      "short": "Run any other Novitora tool",
+      "description": "Runs any Novitora tool. The list and the form come from Novitora, so new tools appear by themselves.",
+      "how": "list from GET /v1/tools, form from GET /v1/tools/{tool}, start with POST /v1/tools/{tool}"
+    },
+    {
+      "key": "job-finished",
+      "label": "Job Finished",
+      "kind": "trigger",
+      "short": "Starts when a Novitora job has finished",
+      "description": "Triggers when a Novitora job has finished, failed or was cancelled.",
+      "how": "POST /v1/webhooks when switched on, DELETE /v1/webhooks/{id} when switched off, filter by result, tool and flow; skips the jobs of its own flow"
+    }
+  ]
+}
