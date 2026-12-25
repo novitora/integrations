@@ -81,6 +81,18 @@ jobs:
       - name: Publish to the platform's store
         env:
           FOLDER: ${{ needs.build.outputs.folder }}
+          # The stores' keys. The environment holds only this folder's own, so the others are empty here.
+          # browser-extension
+          CHROME_SERVICE_ACCOUNT_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_KEY }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+          # vscode
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+          # wordpress
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
         run: |
           if [[ -e "$FOLDER/scripts/publish.sh" ]]; then
             "$FOLDER/scripts/publish.sh" "$GITHUB_WORKSPACE/built"
