@@ -56,5 +56,5 @@ esac
 
 [[ -d release && -n "$(ls -A release)" ]] || die "the build of $folder left nothing in $folder/release/"
 # GitHub takes only files into a release, and a hidden one would be left out without a word.
-[[ -z "$(find release -mindepth 1 -maxdepth 1 \( ! -type f -o -name '.*' \))" ]] || die "the build of $folder left more than plain files in $folder/release/"
-echo "$folder: all steps passed; a release would hold $(find release -mindepth 1 -maxdepth 1 -exec basename {} \; | sort | paste -sd ' ' -)"
+[[ -z "$(find release/ -mindepth 1 -maxdepth 1 \( ! -type f -o -name '.*' \))" ]] || die "the build of $folder left more than plain files in $folder/release/"
+echo "$folder: all steps passed; a release would hold $(find release/ -mindepth 1 -maxdepth 1 -exec basename {} \; | sort | paste -sd ' ' -)"

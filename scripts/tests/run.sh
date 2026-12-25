@@ -124,6 +124,7 @@ refuses "a publish.sh that cannot run" "publish.sh is not executable" env BUILD=
 chmod +x alpha/scripts/publish.sh
 refuses "a build that leaves nothing" "left nothing" env BUILD=true scripts/check-folder.sh alpha
 refuses "a build that leaves a folder" "more than plain files" env BUILD="touch a.zip; mkdir dist" scripts/check-folder.sh alpha
+refuses "a release folder that is a link" "more than plain files" env BUILD="cd ..; rmdir release; mkdir -p dist/sub; ln -s dist release" scripts/check-folder.sh alpha
 refuses "a build that leaves a hidden file" "more than plain files" env BUILD="touch a.zip .env" scripts/check-folder.sh alpha
 check "a build that leaves files" "alpha: all steps passed; a release would hold a.zip b.zip" "$(BUILD="touch a.zip b.zip" scripts/check-folder.sh alpha | tail -1)"
 
