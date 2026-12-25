@@ -104,6 +104,7 @@ cat >"$work/bin/gh" <<'GH'
 #!/usr/bin/env bash
 echo "$*" >>"$GH_LOG"
 case "$1 $2" in
+"api "*/deployment-branch-policies) echo "$GH_ADMITS" ;;
 "api "*) [[ "$GH_ANSWER" != missing ]] && echo "$GH_ANSWER" ;;
 "release view") [[ "$GH_ANSWER" != missing ]] && echo "$GH_ANSWER" ;;
 esac
@@ -111,9 +112,27 @@ GH
 chmod +x "$work/bin/gh"
 export PATH="$work/bin:$PATH" GITHUB_REPOSITORY=o/r GH_LOG="$work/log" TAG=alpha-v1.2.3
 mkdir built && touch built/a.zip built/b.zip
+# npm, whose build leaves what $BUILD says.
+cat >"$work/bin/npm" <<'NPM'
+#!/usr/bin/env bash
+[[ "$*" != "run build" ]] || { mkdir release && cd release && eval "$BUILD"; }
+NPM
+chmod +x "$work/bin/npm"
+echo '{}' >alpha/package-lock.json
+mkdir alpha/scripts && echo '#!/bin/sh' >alpha/scripts/publish.sh
+refuses "a publish.sh that cannot run" "publish.sh is not executable" env BUILD="touch a.zip" scripts/check-folder.sh alpha
+chmod +x alpha/scripts/publish.sh
+refuses "a build that leaves nothing" "left nothing" env BUILD=true scripts/check-folder.sh alpha
+refuses "a build that leaves a folder" "more than plain files" env BUILD="touch a.zip; mkdir dist" scripts/check-folder.sh alpha
+refuses "a build that leaves a hidden file" "more than plain files" env BUILD="touch a.zip .env" scripts/check-folder.sh alpha
+check "a build that leaves files" "alpha: all steps passed; a release would hold a.zip b.zip" "$(BUILD="touch a.zip b.zip" scripts/check-folder.sh alpha | tail -1)"
+
 refuses "no environment" "does not exist yet" env GH_ANSWER=missing scripts/check-environment.sh alpha
 refuses "an open environment" "any branch may use" env GH_ANSWER=false scripts/check-environment.sh alpha
-check "a locked environment" "the environment alpha exists and admits only chosen branches and tags" "$(GH_ANSWER=true scripts/check-environment.sh alpha)"
+for admits in "branch main" "tag *-v*" "tag beta-v*.*.*" "tag alpha-v*.*.*, branch main" ""; do
+  refuses "an environment that admits \"$admits\"" "has to admit only the tags alpha-v" env GH_ANSWER=true GH_ADMITS="$admits" scripts/check-environment.sh alpha
+done
+check "a locked environment" "the environment alpha exists and admits only the tags alpha-v*.*.*" "$(GH_ANSWER=true GH_ADMITS="tag alpha-v*.*.*" scripts/check-environment.sh alpha)"
 : >"$GH_LOG"
 check "a release that is out stays" "the release alpha-v1.2.3 is already out" "$(GH_ANSWER=false scripts/write-release.sh built)"
 check "nothing is written then" "0" "$(grep -c create "$GH_LOG" || true)"

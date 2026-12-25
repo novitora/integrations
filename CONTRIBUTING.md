@@ -19,7 +19,7 @@ A folder has:
 | `pyproject.toml`, `uv.lock` | `uv run --locked ruff check .` | `uv run --locked pytest` | `scripts/build.sh` in the folder |
 | `composer.json`, `composer.lock` | `composer run lint` | `composer run test` | `composer run build` |
 
-The build leaves the files a release consists of in `release/` inside the folder, and nothing else there. Packages are installed without their install scripts.
+The build leaves the files a release consists of in `release/` inside the folder: plain files, no folders and no hidden ones, and nothing else. Packages are installed without their install scripts.
 
 `shared/` is the one place for the names and texts of our actions, the logos and the addresses of the sample files. A folder copies what it needs from there when it is built.
 
