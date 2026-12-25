@@ -82,7 +82,7 @@ jobs:
         env:
           FOLDER: ${{ needs.build.outputs.folder }}
         run: |
-          if [[ -x "$FOLDER/scripts/publish.sh" ]]; then
+          if [[ -e "$FOLDER/scripts/publish.sh" ]]; then
             "$FOLDER/scripts/publish.sh" "$GITHUB_WORKSPACE/built"
           else
             echo "$FOLDER has no scripts/publish.sh: the release on GitHub is all there is to publish"
