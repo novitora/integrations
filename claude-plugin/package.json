@@ -1,0 +1,16 @@
+{
+  "name": "novitora-claude-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Novitora plugin for Claude",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "test": "node --test",
+    "build": "scripts/build.sh"
+  }
+}
