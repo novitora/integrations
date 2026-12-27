@@ -1,0 +1,165 @@
+{
+  "add-watermark": [
+    "file",
+    "file_name",
+    "opacity",
+    "text"
+  ],
+  "cancel-job": [
+    "id"
+  ],
+  "clean-audio": [
+    "file",
+    "file_name",
+    "loudness_lufs",
+    "remove_noise",
+    "remove_silence",
+    "silence_level_db",
+    "silence_seconds",
+    "to"
+  ],
+  "compress-image": [
+    "file",
+    "file_name",
+    "fit",
+    "height",
+    "max_bytes",
+    "quality",
+    "strip_metadata",
+    "width"
+  ],
+  "compress-pdf": [
+    "file",
+    "file_name",
+    "level",
+    "max_bytes",
+    "profile"
+  ],
+  "compress-video": [
+    "file",
+    "file_name",
+    "max_bytes",
+    "quality"
+  ],
+  "convert": [
+    "audio_bitrate_kbps",
+    "audio_channels",
+    "audio_codec",
+    "auto_orient",
+    "color",
+    "crop_height",
+    "crop_width",
+    "crop_x",
+    "crop_y",
+    "dpi",
+    "end_seconds",
+    "file",
+    "file_name",
+    "files",
+    "fit",
+    "fit_width",
+    "flip",
+    "frame_rate",
+    "frame_seconds",
+    "from_format",
+    "from_unit",
+    "height",
+    "icon_size",
+    "keep_all_audio",
+    "keep_subtitles",
+    "language",
+    "layout",
+    "max_bytes",
+    "ocr",
+    "page_numbers",
+    "page_size",
+    "pages",
+    "pdfa_level",
+    "pitch_semitones",
+    "quality",
+    "rotate",
+    "sample_rate_hz",
+    "sheet",
+    "short_side",
+    "speed",
+    "start_seconds",
+    "strip_metadata",
+    "to",
+    "transparency_threshold",
+    "transparent_color",
+    "video_bitrate_kbps",
+    "video_codec",
+    "width"
+  ],
+  "crop-image": [
+    "crop_height",
+    "crop_width",
+    "crop_x",
+    "crop_y",
+    "file",
+    "file_name"
+  ],
+  "delete-job": [
+    "id"
+  ],
+  "delete-pdf-pages": [
+    "file",
+    "file_name",
+    "pages"
+  ],
+  "edit-video": [
+    "crop_height",
+    "crop_width",
+    "crop_x",
+    "crop_y",
+    "end_seconds",
+    "file",
+    "file_name",
+    "fit",
+    "flip",
+    "height",
+    "mute",
+    "rotate",
+    "short_side",
+    "speed",
+    "start_seconds",
+    "width"
+  ],
+  "file-info": [
+    "file"
+  ],
+  "get-account": [],
+  "get-job": [
+    "id"
+  ],
+  "list-formats": [
+    "from_format",
+    "to"
+  ],
+  "merge-pdf": [
+    "file_name",
+    "files"
+  ],
+  "ocr-pdf": [
+    "deskew",
+    "file",
+    "file_name",
+    "language"
+  ],
+  "rotate-pdf": [
+    "file",
+    "file_name",
+    "pages",
+    "rotate"
+  ],
+  "split-pdf": [
+    "every",
+    "file",
+    "file_name",
+    "ranges"
+  ],
+  "start-upload": [
+    "name",
+    "size"
+  ]
+}

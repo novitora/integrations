@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "novitora": {
+      "type": "http",
+      "url": "https://mcp.novitora.com/claude"
+    }
+  }
+}

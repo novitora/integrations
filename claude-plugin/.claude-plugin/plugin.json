@@ -1,0 +1,25 @@
+{
+  "name": "novitora",
+  "displayName": "Novitora",
+  "version": "1.0.0",
+  "description": "Convert, compress, merge and split documents, PDFs, images, CAD drawings, audio, video and e-books with your Novitora account, and get a download link back.",
+  "author": {
+    "name": "Novitora",
+    "url": "https://novitora.com",
+    "email": "support@novitora.com"
+  },
+  "homepage": "https://novitora.com/integrations/claude",
+  "repository": "https://github.com/novitora/integrations",
+  "license": "MIT",
+  "keywords": [
+    "convert",
+    "pdf",
+    "ocr",
+    "compress",
+    "merge",
+    "dwg",
+    "files"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://novitora.com/privacy"
+}
